@@ -1,0 +1,23 @@
+DRUM TUNER PRO - instalación en Android
+
+El micrófono solo funciona si la app se abre desde una dirección https://.
+Abrir index.html directamente desde Descargas no sirve.
+
+Opción gratuita: GitHub Pages (conviene hacerlo desde una computadora)
+1. Descomprimí este ZIP.
+2. En github.com creá una cuenta y un repositorio nuevo PÚBLICO, por ejemplo "drum-tuner-pro".
+3. "Add file" > "Upload files": arrastrá TODOS los archivos descomprimidos
+   (los archivos sueltos, no la carpeta ni el ZIP) y confirmá con "Commit changes".
+4. Settings > Pages > Source: "Deploy from a branch"; rama "main", carpeta "/ (root)"; Save.
+5. Esperá hasta 10 minutos. La dirección será:
+   https://TU-USUARIO.github.io/drum-tuner-pro/
+
+En el celular
+1. Abrí esa dirección en Chrome.
+2. Menú (tres puntos) > "Instalar app" o "Agregar a la pantalla principal".
+3. Entrá a un cuerpo, tocá "Activar micrófono" y aceptá el permiso.
+4. Esperá un segundo en silencio y golpeá el centro del parche.
+
+Después de abrirla una vez, funciona sin internet.
+Los valores se guardan en ese teléfono; si borrás los datos de Chrome, vuelven los de fábrica.
+Si actualizás los archivos, abrí la app con internet y recargala.

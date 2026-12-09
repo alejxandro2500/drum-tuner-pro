@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<title>Drum Tuner Pro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <button id="back" class="iconbtn" aria-label="Volver" hidden>‹</button>
+  <h1>DRUM TUNER <b>PRO</b></h1>
+  <button id="helpbtn" class="iconbtn" aria-label="Ayuda">?</button>
+</header>
+
+<main>
+  <section id="home">
+    <p class="lead">Elegí un cuerpo para afinar.</p>
+    <div id="kit" class="kit"></div>
+    <button id="gosettings" class="btn wide">Editar frecuencias y ajustes</button>
+  </section>
+
+  <section id="tuner" hidden>
+    <div class="title"><h2 id="t-name"></h2><span id="t-size"></span></div>
+
+    <div class="seg" id="heads" role="group" aria-label="Parche">
+      <button data-head="batidor">Batidor</button>
+      <button data-head="resonante">Resonante</button>
+    </div>
+
+    <div class="targetrow">
+      <label for="t-target">Objetivo (<span id="t-headname"></span>)</label>
+      <div class="stepper">
+        <button data-step="-1" aria-label="Bajar 1 Hz">−</button>
+        <input id="t-target" inputmode="decimal" autocomplete="off">
+        <span>Hz</span>
+        <button data-step="1" aria-label="Subir 1 Hz">+</button>
+      </div>
+    </div>
+
+    <div class="meter" id="meter" data-state="idle">
+      <svg viewBox="0 0 300 165" aria-hidden="true">
+        <path class="arc" d="M30 150 A120 120 0 0 1 270 150"/>
+        <path class="zone" id="zone"/>
+        <g id="needle"><line x1="150" y1="150" x2="150" y2="40"/></g>
+        <circle cx="150" cy="150" r="7"/>
+      </svg>
+      <div class="scale"><span id="s-lo"></span><span>objetivo</span><span id="s-hi"></span></div>
+      <div class="freq"><output id="f-det">––</output><small>Hz detectados</small></div>
+      <div class="stats">
+        <div><small>Objetivo</small><strong id="f-target"></strong></div>
+        <div><small>Diferencia</small><strong id="f-diff">––</strong></div>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite">Activá el micrófono</div>
+    </div>
+
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="level" aria-label="Nivel del micrófono"><i id="level"></i></div>
+    <button id="mic" class="btn primary wide">Activar micrófono</button>
+
+    <div class="history">
+      <div class="histhead"><span>Últimos golpes</span><button id="clearhist" class="link">Borrar</button></div>
+      <ol id="hist"></ol>
+      <p id="avg"></p>
+    </div>
+
+    <label class="check"><input type="checkbox" id="guided">
+      <span>Búsqueda guiada cerca del objetivo<small id="rangetxt"></small></span></label>
+
+    <p class="note"><strong>Golpeá el centro, con los dos parches puestos.</strong> La lectura es la respuesta combinada del tambor completo: no permite aislar el batidor ni el resonante. El selector solo cambia el objetivo contra el que comparás.</p>
+  </section>
+
+  <section id="settings" hidden>
+    <h2>Frecuencias objetivo</h2>
+    <p class="lead">Se guardan solas en este teléfono.</p>
+    <div id="editor"></div>
+    <h2>Afinador</h2>
+    <label class="row">Tolerancia para “afinado”
+      <select id="tol"><option value="0.5">±0,5 Hz</option><option value="1">±1 Hz</option><option value="2">±2 Hz</option><option value="3">±3 Hz</option></select></label>
+    <label class="row">Sensibilidad del micrófono
+      <select id="sens"><option value="alta">Alta (golpes suaves)</option><option value="normal">Normal</option><option value="baja">Baja (sala ruidosa)</option></select></label>
+    <p id="savestate" class="status" aria-live="polite"></p>
+    <button id="reset" class="btn danger wide">Restaurar valores de fábrica</button>
+  </section>
+
+  <section id="help" hidden>
+    <h2>Cómo medir</h2>
+    <ol>
+      <li>Dejá los dos parches instalados y el tambor en su posición habitual.</li>
+      <li>Apagá bordonas del redoblante si querés una lectura más clara.</li>
+      <li>Apoyá o sostené el celular a 10–30 cm del parche, sin tocarlo.</li>
+      <li>Activá el micrófono y esperá un segundo en silencio: la app aprende el ruido del ambiente.</li>
+      <li>Dale un golpe seco al centro y dejá sonar. Esperá la lectura antes del siguiente.</li>
+      <li>Repetí 3 a 5 veces y mirá el promedio.</li>
+    </ol>
+    <h2>Qué significa la lectura</h2>
+    <p>El golpe central mide la frecuencia fundamental del tambor completo, es decir, los dos parches vibrando junto con el aire interior. No separa la frecuencia de cada parche.</p>
+    <p>Los objetivos son orientativos y no equivalen a las frecuencias que se miden cerca de los tornillos. Afiná cada parche parejo, tornillo por tornillo, antes de ajustar la nota general.</p>
+    <h2>Límites</h2>
+    <ul>
+      <li>Muchos micrófonos de celular captan poco por debajo de 80 Hz. En bombo y tom de piso, acercá el teléfono y compará varios golpes.</li>
+      <li>Si otros tambores resuenan por simpatía, apoyá la mano sobre ellos.</li>
+      <li>Si aparece “lectura dudosa”, probá otra posición del teléfono o desactivá la búsqueda guiada para ver otros picos.</li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="confirm">
+  <p>¿Restaurar las frecuencias y ajustes de fábrica? Se pierden tus valores actuales.</p>
+  <div class="dlg"><button class="btn" id="c-no">Cancelar</button><button class="btn danger" id="c-yes">Restaurar</button></div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
