@@ -3,28 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0f12">
+<meta name="theme-color" content="#0b0c0e">
 <title>Drum Tuner Pro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <button id="back" class="iconbtn" aria-label="Volver" hidden>‹</button>
-  <h1>DRUM TUNER <b>PRO</b></h1>
-  <button id="helpbtn" class="iconbtn" aria-label="Ayuda">?</button>
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="g-lac" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#040405"/><stop offset=".10" stop-color="#17171a"/><stop offset=".20" stop-color="#3d3d43"/>
+    <stop offset=".30" stop-color="#18181b"/><stop offset=".62" stop-color="#09090a"/><stop offset=".86" stop-color="#1d1d21"/><stop offset="1" stop-color="#040405"/>
+  </linearGradient>
+  <linearGradient id="g-lacV" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="#050506"/><stop offset=".2" stop-color="#34343a"/><stop offset=".42" stop-color="#101012"/><stop offset="1" stop-color="#030304"/>
+  </linearGradient>
+  <linearGradient id="g-chV" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="#f7f9fb"/><stop offset=".35" stop-color="#a3a9b1"/><stop offset=".55" stop-color="#3c4046"/><stop offset=".8" stop-color="#d3d8de"/><stop offset="1" stop-color="#737981"/>
+  </linearGradient>
+  <linearGradient id="g-chH" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#6c727a"/><stop offset=".45" stop-color="#f4f6f8"/><stop offset="1" stop-color="#6b7179"/>
+  </linearGradient>
+  <linearGradient id="g-cu" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#8a4708"/><stop offset=".5" stop-color="#ffa327"/><stop offset="1" stop-color="#8a4708"/>
+  </linearGradient>
+  <radialGradient id="g-head" cx=".5" cy=".4" r=".62">
+    <stop offset="0" stop-color="#fffdf7"/><stop offset=".6" stop-color="#ece5d6"/><stop offset="1" stop-color="#b3ab9a"/>
+  </radialGradient>
+  <radialGradient id="g-headB" cx=".4" cy=".36" r=".75">
+    <stop offset="0" stop-color="#34343a"/><stop offset=".55" stop-color="#101013"/><stop offset="1" stop-color="#050506"/>
+  </radialGradient>
+  <radialGradient id="g-sh" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#000" stop-opacity=".65"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<symbol id="art-bombo" viewBox="0 0 200 150"><ellipse cx="108" cy="140" rx="86" ry="8" fill="url(#g-sh)"/><g stroke="url(#g-chH)" stroke-width="3.4" stroke-linecap="round"><line x1="102" y1="126" x2="116" y2="141"/><line x1="82" y1="124" x2="62" y2="141"/></g><path d="M122 12 H76 A50 60 0 0 0 76 132 H122 Z" fill="url(#g-lacV)"/><path d="M118 24 H68" stroke="url(#g-cu)" stroke-width="1.4" fill="none" opacity=".85"/><path d="M118 120 H68" stroke="url(#g-cu)" stroke-width="1.4" fill="none" opacity=".7"/><g opacity="0.8"><line x1="120" y1="32" x2="92" y2="32" stroke="#a9aeb6" stroke-width="1.2"/><rect x="88" y="28.6" width="9" height="6.8" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></g><g opacity="0.9"><line x1="120" y1="52" x2="92" y2="52" stroke="#a9aeb6" stroke-width="1.2"/><rect x="88" y="48.6" width="9" height="6.8" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></g><g opacity="1"><line x1="120" y1="72" x2="92" y2="72" stroke="#a9aeb6" stroke-width="1.2"/><rect x="88" y="68.6" width="9" height="6.8" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></g><g opacity="0.9"><line x1="120" y1="92" x2="92" y2="92" stroke="#a9aeb6" stroke-width="1.2"/><rect x="88" y="88.6" width="9" height="6.8" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></g><g opacity="0.8"><line x1="120" y1="112" x2="92" y2="112" stroke="#a9aeb6" stroke-width="1.2"/><rect x="88" y="108.6" width="9" height="6.8" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></g><ellipse cx="122" cy="72" rx="50" ry="60" fill="url(#g-headB)"/><ellipse cx="122" cy="72" rx="45" ry="54.5" fill="none" stroke="url(#g-cu)" stroke-width="1.6"/><ellipse cx="122" cy="72" rx="50" ry="60" fill="none" stroke="url(#g-chV)" stroke-width="4.6"/><ellipse cx="108" cy="46" rx="20" ry="12" fill="#fff" opacity=".05" transform="rotate(-28 108 46)"/><circle cx="128" cy="86" r="6.5" fill="none" stroke="url(#g-cu)" stroke-width="1.4"/><circle cx="128" cy="86" r="2" fill="#ff9a1f"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(173 72) rotate(90)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(169.1 95.3) rotate(109.1)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(158.1 115.1) rotate(129.9)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(141.5 128.4) rotate(153.6)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(122 133) rotate(180)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(102.5 128.4) rotate(-153.6)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(85.9 115.1) rotate(-129.9)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(74.9 95.3) rotate(-109.1)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(71 72) rotate(-90)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(74.9 48.7) rotate(-70.9)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(85.9 28.9) rotate(-50.1)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(102.5 15.6) rotate(-26.4)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(122 11) rotate(0)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(141.5 15.6) rotate(26.4)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(158.1 28.9) rotate(50.1)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="-3" y="-2.6" width="6" height="5.2" rx="1.2" transform="translate(169.1 48.7) rotate(70.9)" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></symbol>
+<symbol id="art-redoblante" viewBox="0 0 200 150"><ellipse cx="100" cy="112" rx="85" ry="7" fill="url(#g-sh)"/><path d="M25 54 V94 A75 17 0 0 0 175 94 V54 Z" fill="url(#g-lac)"/><path d="M26 60.4 A74 16.5 0 0 0 174 60.4" fill="none" stroke="url(#g-cu)" stroke-width="1.3"/><path d="M26 88.4 A74 16.5 0 0 0 174 88.4" fill="none" stroke="url(#g-cu)" stroke-width="1.3" opacity=".75"/><path d="M25 94 A75 17 0 0 0 175 94" fill="none" stroke="url(#g-chV)" stroke-width="3.6"/><path d="M33 97.2 A67 15 0 0 0 167 97.2" fill="none" stroke="#8d939b" stroke-width="1" stroke-dasharray="1.2 .9"/><g opacity="0.6"><line x1="26.6" y1="58.5" x2="26.6" y2="96.5" stroke="#a9aeb6" stroke-width="1.2"/><rect x="23.2" y="70.7" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="24" y="94.3" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.8"><line x1="37.1" y1="64.3" x2="37.1" y2="102.3" stroke="#a9aeb6" stroke-width="1.2"/><rect x="33.7" y="76.5" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="34.5" y="100.1" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.9"><line x1="55.9" y1="68.8" x2="55.9" y2="106.8" stroke="#a9aeb6" stroke-width="1.2"/><rect x="52.5" y="81" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="53.3" y="104.6" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="1"><line x1="81.9" y1="71.5" x2="81.9" y2="109.5" stroke="#a9aeb6" stroke-width="1.2"/><rect x="78.5" y="83.7" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="79.3" y="107.3" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="1"><line x1="118.1" y1="71.5" x2="118.1" y2="109.5" stroke="#a9aeb6" stroke-width="1.2"/><rect x="114.7" y="83.7" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="115.5" y="107.3" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.9"><line x1="144.1" y1="68.8" x2="144.1" y2="106.8" stroke="#a9aeb6" stroke-width="1.2"/><rect x="140.7" y="81" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="141.5" y="104.6" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.8"><line x1="162.9" y1="64.3" x2="162.9" y2="102.3" stroke="#a9aeb6" stroke-width="1.2"/><rect x="159.5" y="76.5" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="160.3" y="100.1" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.6"><line x1="173.4" y1="58.5" x2="173.4" y2="96.5" stroke="#a9aeb6" stroke-width="1.2"/><rect x="170" y="70.7" width="6.8" height="13.6" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="170.8" y="94.3" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><ellipse cx="100" cy="54" rx="75" ry="17" fill="url(#g-head)"/><ellipse cx="100" cy="54.5" rx="24" ry="5.4" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/><ellipse cx="100" cy="54" rx="70.5" ry="15" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".9"/><ellipse cx="100" cy="54" rx="75" ry="17" fill="none" stroke="url(#g-chV)" stroke-width="3.8"/><rect x="23.8" y="54.9" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="34.3" y="60.7" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="53.1" y="65.2" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="79.1" y="67.9" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="115.3" y="67.9" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="141.3" y="65.2" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="160.1" y="60.7" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="170.6" y="54.9" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="174" y="74" width="9" height="7" rx="2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="181" y="75.2" width="3" height="4.6" rx="1.4" fill="#ff9a1f"/><rect x="19" y="72" width="7" height="10" rx="2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></symbol>
+<symbol id="art-tom1" viewBox="0 0 200 150"><ellipse cx="100" cy="119" rx="58" ry="7" fill="url(#g-sh)"/><path d="M52 44 V104 A48 14 0 0 0 148 104 V44 Z" fill="url(#g-lac)"/><path d="M53 53.6 A47 13.5 0 0 0 147 53.6" fill="none" stroke="url(#g-cu)" stroke-width="1.3"/><path d="M53 95.6 A47 13.5 0 0 0 147 95.6" fill="none" stroke="url(#g-cu)" stroke-width="1.3" opacity=".75"/><path d="M52 104 A48 14 0 0 0 148 104" fill="none" stroke="url(#g-chV)" stroke-width="3.6"/><g opacity="0.8"><line x1="58.4" y1="52" x2="58.4" y2="110" stroke="#a9aeb6" stroke-width="1.2"/><rect x="55" y="72.5" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="55.8" y="107.8" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="1"><line x1="83.6" y1="58.2" x2="83.6" y2="116.2" stroke="#a9aeb6" stroke-width="1.2"/><rect x="80.2" y="78.7" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="81" y="114" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="1"><line x1="116.4" y1="58.2" x2="116.4" y2="116.2" stroke="#a9aeb6" stroke-width="1.2"/><rect x="113" y="78.7" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="113.8" y="114" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.8"><line x1="141.6" y1="52" x2="141.6" y2="110" stroke="#a9aeb6" stroke-width="1.2"/><rect x="138.2" y="72.5" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="139" y="107.8" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><ellipse cx="100" cy="44" rx="48" ry="14" fill="url(#g-head)"/><ellipse cx="100" cy="44.5" rx="15.4" ry="4.5" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/><ellipse cx="100" cy="44" rx="43.5" ry="12" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".9"/><ellipse cx="100" cy="44" rx="48" ry="14" fill="none" stroke="url(#g-chV)" stroke-width="3.8"/><rect x="55.6" y="48.4" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="80.8" y="54.6" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="113.6" y="54.6" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="138.8" y="48.4" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></symbol>
+<symbol id="art-tom2" viewBox="0 0 200 150"><ellipse cx="100" cy="125" rx="69" ry="7" fill="url(#g-sh)"/><path d="M41 40 V108 A59 16 0 0 0 159 108 V40 Z" fill="url(#g-lac)"/><path d="M42 50.9 A58 15.5 0 0 0 158 50.9" fill="none" stroke="url(#g-cu)" stroke-width="1.3"/><path d="M42 98.5 A58 15.5 0 0 0 158 98.5" fill="none" stroke="url(#g-cu)" stroke-width="1.3" opacity=".75"/><path d="M41 108 A59 16 0 0 0 159 108" fill="none" stroke="url(#g-chV)" stroke-width="3.6"/><g opacity="0.7"><line x1="46.1" y1="47.5" x2="46.1" y2="113.5" stroke="#a9aeb6" stroke-width="1.2"/><rect x="42.7" y="72" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="43.5" y="111.3" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.9"><line x1="67.9" y1="54.4" x2="67.9" y2="120.4" stroke="#a9aeb6" stroke-width="1.2"/><rect x="64.5" y="78.9" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="65.3" y="118.2" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="1"><line x1="100" y1="57" x2="100" y2="123" stroke="#a9aeb6" stroke-width="1.2"/><rect x="96.6" y="81.5" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="97.4" y="120.8" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.9"><line x1="132.1" y1="54.4" x2="132.1" y2="120.4" stroke="#a9aeb6" stroke-width="1.2"/><rect x="128.7" y="78.9" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="129.5" y="118.2" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.7"><line x1="153.9" y1="47.5" x2="153.9" y2="113.5" stroke="#a9aeb6" stroke-width="1.2"/><rect x="150.5" y="72" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="151.3" y="111.3" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><ellipse cx="100" cy="40" rx="59" ry="16" fill="url(#g-head)"/><ellipse cx="100" cy="40.5" rx="18.9" ry="5.1" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/><ellipse cx="100" cy="40" rx="54.5" ry="14" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".9"/><ellipse cx="100" cy="40" rx="59" ry="16" fill="none" stroke="url(#g-chV)" stroke-width="3.8"/><rect x="43.3" y="43.9" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="65.1" y="50.8" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="97.2" y="53.4" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="129.3" y="50.8" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="151.1" y="43.9" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/></symbol>
+<symbol id="art-piso" viewBox="0 0 200 150"><ellipse cx="100" cy="144" rx="85" ry="7" fill="url(#g-sh)"/><rect x="98" y="97" width="4" height="31.2" fill="#3a3d43"/><path d="M25 23 V101 A75 18 0 0 0 175 101 V23 Z" fill="url(#g-lac)"/><path d="M26 35.5 A74 17.5 0 0 0 174 35.5" fill="none" stroke="url(#g-cu)" stroke-width="1.3"/><path d="M26 90.1 A74 17.5 0 0 0 174 90.1" fill="none" stroke="url(#g-cu)" stroke-width="1.3" opacity=".75"/><path d="M25 101 A75 18 0 0 0 175 101" fill="none" stroke="url(#g-chV)" stroke-width="3.6"/><g opacity="0.7"><line x1="28.7" y1="29.6" x2="28.7" y2="105.6" stroke="#a9aeb6" stroke-width="1.2"/><rect x="25.3" y="59.1" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="26.1" y="103.4" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.9"><line x1="55.9" y1="38.6" x2="55.9" y2="114.6" stroke="#a9aeb6" stroke-width="1.2"/><rect x="52.5" y="68.1" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="53.3" y="112.4" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="1"><line x1="100" y1="42" x2="100" y2="118" stroke="#a9aeb6" stroke-width="1.2"/><rect x="96.6" y="71.5" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="97.4" y="115.8" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.9"><line x1="144.1" y1="38.6" x2="144.1" y2="114.6" stroke="#a9aeb6" stroke-width="1.2"/><rect x="140.7" y="68.1" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="141.5" y="112.4" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><g opacity="0.7"><line x1="171.3" y1="29.6" x2="171.3" y2="105.6" stroke="#a9aeb6" stroke-width="1.2"/><rect x="167.9" y="59.1" width="6.8" height="17" rx="2.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="168.7" y="103.4" width="5.2" height="4" rx="1" fill="url(#g-chH)"/></g><ellipse cx="100" cy="23" rx="75" ry="18" fill="url(#g-head)"/><ellipse cx="100" cy="23.5" rx="24" ry="5.8" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/><ellipse cx="100" cy="23" rx="70.5" ry="16" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".9"/><ellipse cx="100" cy="23" rx="75" ry="18" fill="none" stroke="url(#g-chV)" stroke-width="3.8"/><rect x="25.9" y="26" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="53.1" y="35" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="97.2" y="38.4" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="141.3" y="35" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="168.5" y="26" width="5.6" height="5.2" rx="1.2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="40.3" y="38.2" width="8.4" height="39" rx="2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="42.4" y="73.2" width="4.2" height="65.8" rx="1" fill="url(#g-chH)"/><rect x="40.5" y="138.6" width="8" height="5" rx="2" fill="#16171a" stroke="#3a3d43" stroke-width=".5"/><rect x="151.3" y="38.2" width="8.4" height="39" rx="2" fill="url(#g-chH)" stroke="#2a2d32" stroke-width=".4"/><rect x="153.4" y="73.2" width="4.2" height="65.8" rx="1" fill="url(#g-chH)"/><rect x="151.5" y="138.6" width="8" height="5" rx="2" fill="#16171a" stroke="#3a3d43" stroke-width=".5"/></symbol>
+
+<symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8.5" ry="3"/><path d="M3.5 10v5c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3v-5"/><path d="M8 13v4.5M12 13.3V18M16 13v4.5"/><path d="M7 3.5l4 3.8M17 3.5l-4 3.8"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2.5-7 4 14 3.2-10 2 5 1.3-2H22"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5.5L8.5 12 15 18.5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.8M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5V11.5M12 7.8h.01"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></symbol>
+
+</svg>
+
+<header class="top">
+  <button id="back" class="iconbtn" aria-label="Volver" hidden><svg class="ic"><use href="#i-back"/></svg></button>
+  <h1><button id="brand" class="brand" type="button" aria-haspopup="dialog" aria-label="DRUM TUNER PRO, ver créditos">DRUM TUNER <b>PRO</b></button></h1>
+  <button id="helpbtn" class="iconbtn" aria-label="Ayuda"><svg class="ic"><use href="#i-help"/></svg></button>
 </header>
 
 <main>
   <section id="home">
     <p class="lead">Elegí un cuerpo para afinar.</p>
     <div id="kit" class="kit"></div>
-    <button id="gosettings" class="btn wide">Editar frecuencias y ajustes</button>
+    <button id="gosettings" class="btn wide cfg"><svg class="ic"><use href="#i-sliders"/></svg>Configurar afinaciones</button>
   </section>
 
   <section id="tuner" hidden>
-    <div class="title"><h2 id="t-name"></h2><span id="t-size"></span></div>
+    <div class="tunerhead">
+      <div class="hero"><svg id="t-art" class="art" aria-hidden="true"><use href="#art-bombo"/></svg></div>
+      <div class="title"><h2 id="t-name"></h2><span id="t-size"></span></div>
+    </div>
 
     <div class="seg" id="heads" role="group" aria-label="Parche">
       <button data-head="batidor">Batidor</button>
@@ -41,14 +92,24 @@
       </div>
     </div>
 
+    <button id="mic" class="btn primary wide">Activar micrófono</button>
+    <div class="level" aria-label="Nivel del micrófono"><i id="level"></i></div>
+    <p class="status" id="status" aria-live="polite"></p>
+
     <div class="meter" id="meter" data-state="idle">
-      <svg viewBox="0 0 300 165" aria-hidden="true">
-        <path class="arc" d="M30 150 A120 120 0 0 1 270 150"/>
+      <svg viewBox="0 0 300 168" aria-hidden="true">
+        <path class="seg-low" d="M30 150 A120 120 0 0 1 150 30" pathLength="15"/>
+        <path class="seg-high" d="M150 30 A120 120 0 0 1 270 150" pathLength="15"/>
+        <g class="ticks"><line x1="150" y1="46" x2="150" y2="52" transform="rotate(-90 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(-72 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(-54 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(-36 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(-18 150 150)"/><line x1="150" y1="40" x2="150" y2="54" transform="rotate(0 150 150)" class="t0"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(18 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(36 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(54 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(72 150 150)"/><line x1="150" y1="46" x2="150" y2="52" transform="rotate(90 150 150)"/></g>
         <path class="zone" id="zone"/>
-        <g id="needle"><line x1="150" y1="150" x2="150" y2="40"/></g>
-        <circle cx="150" cy="150" r="7"/>
+        <g id="needle"><polygon points="146.4,152 150,34 153.6,152"/></g>
+        <circle class="hub" cx="150" cy="150" r="10"/><circle class="hub-in" cx="150" cy="150" r="3.6"/>
       </svg>
-      <div class="scale"><span id="s-lo"></span><span>objetivo</span><span id="s-hi"></span></div>
+      <div class="scale">
+        <span><small>Más grave</small><b id="s-lo"></b></span>
+        <span class="mid">objetivo</span>
+        <span><small>Más agudo</small><b id="s-hi"></b></span>
+      </div>
       <div class="freq"><output id="f-det">––</output><small>Hz detectados</small></div>
       <div class="stats">
         <div><small>Objetivo</small><strong id="f-target"></strong></div>
@@ -57,9 +118,6 @@
       <div class="verdict" id="verdict" aria-live="polite">Activá el micrófono</div>
     </div>
 
-    <p class="status" id="status" aria-live="polite"></p>
-    <div class="level" aria-label="Nivel del micrófono"><i id="level"></i></div>
-    <button id="mic" class="btn primary wide">Activar micrófono</button>
 
     <div class="history">
       <div class="histhead"><span>Últimos golpes</span><button id="clearhist" class="link">Borrar</button></div>
@@ -73,17 +131,26 @@
     <p class="note"><strong>Golpeá el centro, con los dos parches puestos.</strong> La lectura es la respuesta combinada del tambor completo: no permite aislar el batidor ni el resonante. El selector solo cambia el objetivo contra el que comparás.</p>
   </section>
 
-  <section id="settings" hidden>
-    <h2>Frecuencias objetivo</h2>
-    <p class="lead">Se guardan solas en este teléfono.</p>
+  <section id="settings" hidden data-view="current">
+    <h2>Configuración de afinaciones</h2>
+    <div class="seg tabs" id="vtabs" role="group" aria-label="Qué valores ver">
+      <button type="button" data-v="current" aria-pressed="true">Valores actuales</button>
+      <button type="button" data-v="factory" aria-pressed="false">Valores de fábrica</button>
+    </div>
+    <p class="lead" id="vlead">Tocá un valor para editarlo. Se guarda solo en este teléfono.</p>
     <div id="editor"></div>
-    <h2>Afinador</h2>
-    <label class="row">Tolerancia para “afinado”
-      <select id="tol"><option value="0.5">±0,5 Hz</option><option value="1">±1 Hz</option><option value="2">±2 Hz</option><option value="3">±3 Hz</option></select></label>
-    <label class="row">Sensibilidad del micrófono
-      <select id="sens"><option value="alta">Alta (golpes suaves)</option><option value="normal">Normal</option><option value="baja">Baja (sala ruidosa)</option></select></label>
+    <div id="factory" hidden></div>
+
+    <h2 class="h2s">Afinador</h2>
+    <div class="card prefs">
+      <label class="row">Tolerancia para “afinado”
+        <select id="tol"><option value="0.5">±0,5 Hz</option><option value="1">±1 Hz</option><option value="2">±2 Hz</option><option value="3">±3 Hz</option></select></label>
+      <label class="row">Sensibilidad del micrófono
+        <select id="sens"><option value="alta">Alta (golpes suaves)</option><option value="normal">Normal</option><option value="baja">Baja (sala ruidosa)</option></select></label>
+    </div>
     <p id="savestate" class="status" aria-live="polite"></p>
-    <button id="reset" class="btn danger wide">Restaurar valores de fábrica</button>
+    <button id="reset" class="btn danger wide rst"><svg class="ic"><use href="#i-reset"/></svg>Restaurar valores de fábrica</button>
+    <p class="infocard"><svg class="ic"><use href="#i-info"/></svg><span>Estos valores son orientativos y pueden ser modificados según tu batería y estilo.</span></p>
   </section>
 
   <section id="help" hidden>
@@ -108,11 +175,32 @@
   </section>
 </main>
 
+<nav class="tabbar" id="tabbar" aria-label="Navegación principal">
+  <a href="#" data-nav="home"><svg class="ic"><use href="#i-drum"/></svg><span>Tambores</span></a>
+  <a href="#afinar/bombo" data-nav="tuner"><svg class="ic"><use href="#i-wave"/></svg><span>Afinador</span></a>
+  <a href="#ajustes" data-nav="settings"><svg class="ic"><use href="#i-gear"/></svg><span>Ajustes</span></a>
+</nav>
+
 <dialog id="confirm">
   <p>¿Restaurar las frecuencias y ajustes de fábrica? Se pierden tus valores actuales.</p>
   <div class="dlg"><button class="btn" id="c-no">Cancelar</button><button class="btn danger" id="c-yes">Restaurar</button></div>
 </dialog>
 
+<div id="credits" class="credits" role="dialog" aria-modal="true" aria-labelledby="cr-title" hidden>
+  <button id="cr-x" class="iconbtn cr-x" aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button>
+  <div class="cr-body">
+    <svg class="cr-art" aria-hidden="true"><use href="#art-bombo"/></svg>
+    <h2 id="cr-title" class="cr-brand">DRUM TUNER <b>PRO</b></h2>
+    <div class="cr-rule" aria-hidden="true"></div>
+    <p class="cr-kicker">CREADO POR</p>
+    <p class="cr-name">Alejandro MR2010</p>
+    <p class="cr-role">CREADOR DE LA APLICACIÓN</p>
+    <p class="cr-quote">“Una herramienta creada para músicos y bateristas.”</p>
+  </div>
+  <button id="cr-back" class="btn primary cr-btn" type="button">Volver</button>
+</div>
+
 <script type="module" src="app.js"></script>
+<script type="module" src="ui.js"></script>
 </body>
 </html>
